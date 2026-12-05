@@ -1,0 +1,11 @@
+Scientific Program Folder Generator
+
+A lightweight desktop utility built with Python and Tkinter that parses scientific conference schedules from PDF files, HTML pages, live URLs, or JSON data and automatically generates a structured directory tree organized by date, hall, session time, and speaker order.
+
+Requirements
+
+Python 3.10 or newer 
+
+open terminal and put this pip install pypdf beautifulsoup4 httpx
+
+launch the app with the python app.py line 
