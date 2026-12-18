@@ -1,11 +1,41 @@
-Scientific Program Folder Generator
+Program Folder Generator
 
-A lightweight desktop utility built with Python and Tkinter that parses scientific conference schedules from PDF files, HTML pages, live URLs, or JSON data and automatically generates a structured directory tree organized by date, hall, session time, and speaker order.
+A lightweight desktop utility built with Python and Tkinter that parses scientific conference schedules from PDF files, HTML pages, live URLs, or JSON data and automatically generates a structured directory tree organized by date, hall, session time, and speaker order:
+
+    <output>/<date>/<hall>/<time>/<n>-<speaker>
+
+Sessions whose date cannot be found go under a "Tarihsiz" folder.
 
 Requirements
 
-Python 3.10 or newer 
+Python 3.10 or newer
 
-open terminal and put this pip install pypdf beautifulsoup4 httpx
+Install the dependencies:
 
-launch the app with the python app.py line 
+    pip install -r requirements.txt
+
+Launch the app:
+
+    python app.py
+
+Use "Önizle" to see the folder list without creating anything, then "Klasörleri Oluştur" to create the folders (you are asked to confirm first).
+
+JSON format
+
+    {
+      "days": [
+        {
+          "date": "4 Aralık 2026",
+          "halls": [
+            {
+              "name": "Salon A",
+              "sessions": [
+                { "time": "09.00-10.00", "speakers": ["Prof. Dr. Ahmet YILMAZ", "Ayşe Kaya"] }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+
+Speaker names in JSON are used as given (academic titles are removed). "halls" may be omitted and "sessions" placed directly under a day.
